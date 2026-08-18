@@ -1,8 +1,16 @@
-export default function BlogPost({ params }) {
+async function getPost(id) {
+  const res = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`);
+  return res.json();
+}
+
+export default async function BlogPost({ params }) {
+  const { slug } = await params;
+  const post = await getPost(slug);
+
   return (
     <div>
-      <h1>블로그 글: {params.slug}</h1>
-      <p>URL에서 넘어온 slug 값을 그대로 보여주고 있습니다.</p>
+      <h1>{post.title}</h1>
+      <p>{post.body}</p>
     </div>
   );
 }
